@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: retail-recommender-config
+data:
+  MODEL_PATH: "/app/models/final_recommendation_model.pkl"
+  DATA_PATH: "/app/data/preprocessed_data.csv"
+  MAX_RECOMMENDATIONS: "50"
+  MAX_BATCH_SIZE: "20"
+  PORT: "8080"

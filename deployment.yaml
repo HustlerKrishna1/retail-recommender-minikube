@@ -1,25 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: retail-recommendation-pipeline
+  name: retail-recommender
   labels:
-    app: retail-recommendation-pipeline
+    app: retail-recommender
+    version: "1.0"
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: retail-recommendation-pipeline
+      app: retail-recommender
   template:
     metadata:
       labels:
-        app: retail-recommendation-pipeline
+        app: retail-recommender
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
       containers:
-        - name: retail-recommendation-pipeline
+        - name: retail-recommender
           image: chapelfob80930/retail-recommendation-pipeline:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
+              name: http
+          envFrom:
+            - configMapRef:
+                name: retail-recommender-config
           resources:
             requests:
               cpu: "250m"
@@ -27,28 +35,34 @@ spec:
             limits:
               cpu: "1"
               memory: "1Gi"
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            failureThreshold: 10
+            periodSeconds: 5
           livenessProbe:
             httpGet:
               path: /healthz
               port: 8080
-            initialDelaySeconds: 15
+            initialDelaySeconds: 0
             periodSeconds: 20
             failureThreshold: 3
           readinessProbe:
             httpGet:
               path: /healthz
               port: 8080
-            initialDelaySeconds: 15
-            periodSeconds: 20
+            initialDelaySeconds: 0
+            periodSeconds: 10
             failureThreshold: 3
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: retail-recommendation-pipeline
+  name: retail-recommender
 spec:
   selector:
-    app: retail-recommendation-pipeline
+    app: retail-recommender
   ports:
     - protocol: TCP
       port: 8080
