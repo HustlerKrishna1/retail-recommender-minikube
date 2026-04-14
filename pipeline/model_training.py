@@ -4,7 +4,7 @@ from surprise.model_selection import train_test_split
 import joblib
 
 def train_model():
-    preprocessed_dataset = pd.read_csv("/app/data/processed_data.csv")
+    preprocessed_dataset = pd.read_csv("/app/data/preprocessed_data.csv")
     reader = Reader(rating_scale=(0, 5))
     data = Dataset.load_from_df(preprocessed_dataset[['Customer ID', 'StockCode', 'Normalized Price']], reader)
     trainset, testset = train_test_split(data, test_size=0.2, random_state=42)

@@ -5,7 +5,7 @@ import joblib
 
 def tune_hyperparameters():
 
-    preprocessed_dataset = pd.read_csv("/app/data/processed_data.csv")
+    preprocessed_dataset = pd.read_csv("/app/data/preprocessed_data.csv")
     
 
     reader = Reader(rating_scale=(0, 5))

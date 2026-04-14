@@ -3,8 +3,8 @@ import joblib
 from surprise import Reader, Dataset, accuracy
 
 def evaluate_model():
-    preprocessed_dataset = pd.read_csv("/app/data/processed_data.csv")
-    model = joblib.load("/app/models/SVD.pkl")
+    preprocessed_dataset = pd.read_csv("/app/data/preprocessed_data.csv")
+    model = joblib.load("/app/models/SVD_model.pkl")
 
     reader = Reader(rating_scale=(0, 5))
     data = Dataset.load_from_df(preprocessed_dataset[['Customer ID', 'StockCode', 'Normalized Price']], reader)
